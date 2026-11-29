@@ -78,3 +78,23 @@ Morgan State University. (2025). Improve Highway Safety by Reducing the Risks of
  • The showcase contains several projects with the same title; this entry refers specifically to the PyGMTSAR/InSAR.dev pipeline.
 
 Korfmacher, S.E. (2025/2026). *Evaluierung der Python-Bibliothek „PyGMTSAR“ zur Prozessierung von Radar-Fernerkundungsdaten* [Evaluation of the Python library PyGMTSAR for processing radar remote-sensing data] (Master's thesis, Berliner Hochschule für Technik, winter semester 2025/2026). https://labor.bht-berlin.de/photogrammetrie/abschlussarbeiten/prof-dipl-ing-m-breuer/master [Institutional thesis catalog; full text not inspected]
+
+### PyGMTSAR Publications Update [Nov 2026]
+
+Ghorbani, Z., Khosravi, A., Maghsoudi, Y., Zulfeqar, N., Vroman, E.T., & Stanton, S. (2026). InSAR-based deformation monitoring of levee systems: From regional context to local stability. *Journal of Rock Mechanics and Geotechnical Engineering*. https://doi.org/10.1016/j.jrmge.2026.08.021 [Publisher page]
+
+Ranaldi, L., Belloni, V., Nascetti, A., & Crespi, M. (2026). Estimating water level changes with SAR amplitude altimetry: the case study of Lake Trasimeno, Italy. *XI Hotine–Marussi Symposium*, Genoa, Italy, 7–11 September 2026. https://hotinemarussi2026.unige.it/scientific_program [Abstract and presentation slides]
+
+Syah, E. (2024). PyGMTSAR and Omnibus Algorithm for Subsidence Analysis: Monitoring Sidoarjo Deformation using Python InSAR and Change Detection in Sentinel-1 Synthetic Aperture Radar. *ArcGIS StoryMaps*, 22 August 2024. https://storymaps.arcgis.com/stories/613bc91e2f5e4c72b599a5abf7db0dfe [Public case study and processing code]
+
+Jacobs, B., et al. (2026). Safeguarding Cultural Heritage: Integrating laser scanning, InSAR, vibration monitoring and rockfall/granular flow runout modelling at the Temple of Hatshepsut, Egypt. *Earth Surface Dynamics*, 14, 55–74. https://doi.org/10.5194/esurf-14-55-2026 https://esurf.copernicus.org/articles/14/55/2026/esurf-14-55-2026.pdf [Direct PDF]
+
+Castillo-Cardona, E., et al. (2026). Applicability of L-Band and C-Band InSAR for Detecting Slow-Moving Landslides in Vegetated Tropical Andes. *Sensors*, 26(19), 6094. https://doi.org/10.3390/s26196094 https://www.mdpi.com/1424-8220/26/19/6094 [Full text (HTML)]
+
+Negou, J.R. (2026). Sentinel-1 SBAS-InSAR detection of pre-failure ground motion at the 2025 Njintout landslide, central Cameroon Volcanic Line. *Research Square*, preprint. https://doi.org/10.21203/rs.3.rs-10590488/v1 https://www.researchsquare.com/article/rs-10590488/latest.pdf [Direct PDF] https://doi.org/10.5281/zenodo.21789456 [Associated dataset] 
+
+Sheng, Z., Owolabi, O., Liu, Y., & Nyarko, K. (2026). Project #578—UTC Safety21: Improve Transportation Infrastructure (Geotechnical Asset) Safety by Reducing the Risks of Landslides—Phase 3. Final research report, Morgan State University / Safety21. https://rosap.ntl.bts.gov/view/dot/93514 [Official record] https://rosap.ntl.bts.gov/view/dot/93514/dot_93514_DS1.pdf [Direct PDF]
+
+Novelli, V.I., et al. (2026). The 2023 Mw 6.8 Al Haouz, Morocco earthquake: A multi-layer reconnaissance framework for the remote sensing and field assessment of landslides, building and heritage damage, and road access disruption in the High Atlas region. *International Journal of Disaster Risk Reduction*, 145, 106400. https://doi.org/10.1016/j.ijdrr.2026.106400 https://pearl.plymouth.ac.uk/gees-research/1600/ [University record and PDF]
+
+Joshi, S., Siva Subramanian, S., Sayyaf, A., & Yunus, A.P. (2026). Decadal evolution of debris flow-induced impoundment in the tributary of Pindar River, Upper Ganges, India. *Landslides*, 23, 3693–3709. https://doi.org/10.1007/s10346-026-02823-9 [Free-to-read full text](https://link.springer.com/epdf/10.1007/s10346-026-02823-9?sharing_token=q2vjZizAkUtSM6_b4tbdhfe4RwlQNchNByi7wbcMAY4cczamax_iWZ6RrCo450Fi4WJZFSzzSmQbx9hzxvWDWDO2AhMuQ5Ew_1gzGr8TABBYlqH6ZMxbtx9VZTa5xYR6uJqkZ9upGXLLjtBm3O47rIkDqXybp-hhMzU0v_8rLqY%3D)
