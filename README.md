@@ -1,132 +1,184 @@
 [![View on GitHub](https://img.shields.io/badge/GitHub-View%20on%20GitHub-blue)](https://github.com/AlexeyPechnikov/pygmtsar)
-[![Available on pypi](https://img.shields.io/pypi/v/pygmtsar.svg)](https://pypi.python.org/pypi/pygmtsar/)
-[![Docker](https://badgen.net/badge/icon/docker?icon=docker&label)](https://hub.docker.com/r/pechnikov/pygmtsar)
-[![DOI](https://zenodo.org/badge/398018212.svg)](https://zenodo.org/badge/latestdoi/398018212)
-[![Support on Patreon](https://img.shields.io/badge/Patreon-Support-orange.svg)](https://www.patreon.com/pechnikov)
 
 ## InSAR.dev: The Successor to PyGMTSAR
 
-PyGMTSAR is production-ready and remains available, but new development continues in **[InSAR.dev](https://insar.dev)**, a Python ecosystem for SAR and InSAR processing. PyGMTSAR requires GMTSAR binaries, supports Sentinel-1 only, and its performance on Google Colab is now degraded. InSAR.dev processes Sentinel-1 and NISAR data per burst or swath on a common geocoded grid, stores results in cloud-native Zarr v3, and runs on all CPU cores: locally on macOS, Linux and Windows, on Google Colab, on GitHub runners, in Docker containers, and even on a Raspberry Pi.
+PyGMTSAR remains available through Docker containers, while new development continues in [**InSAR.dev**](https://insar.dev/). PyGMTSAR requires GMTSAR and SNAPHU binaries, and its performance on Google Colab has degraded, but all [example notebooks](PyGMTSAR.md) remain accessible for viewing.
+
+## Python Ecosystem for Interferometric Synthetic Aperture Radar
+
+Supported missions: ALOS-1, ALOS-2, ENVISAT, ERS-1, ERS-2, NISAR, Sentinel-1.
+
+Process SAR imagery and perform InSAR analysis across satellite missions using interactive Jupyter notebooks or Python scripts, running locally, on servers, or on Google Colab.
+
+## Interactive Examples on Google Colab
+
+Most examples can run on free Google Colab runtimes (2 vCPUs, 12 GB RAM), although available resources and session duration vary. Paid runtimes can substantially reduce processing time.
+
+Share notebooks and results publicly or with selected users for reproducible research, teaching, and collaboration.
+
+**Most example notebooks are freely accessible; selected notebooks are available for purchase.**
+
+### ALOS-1
+
+[![Shop · pechnikov.dev](https://img.shields.io/badge/Shop-pechnikov.dev-007ec6?style=flat)](https://pechnikov.dev/posts/insar-dev-alos-1-176351385) **Sierra Negra Caldera Uplift, Ecuador (2007–2011).** Map line-of-sight (LOS) uplift in the Galápagos by combining two frames and two acquisition modes in one stack. The 2007-07-18 to 2010-10-26 displacement is compared with the time series published by Yunjun, Fattahi & Amelung (2019) on 1,347 blocks of 1 km (r = 0.997).
+
+Processes 13 ALOS-1 PALSAR HH acquisitions from ascending path 133, frames 7160 and 7170: 12 FBD acquisitions and one FBS acquisition on a common 4 × 8 m grid. The two frames are merged and unwrapped as one area, using 78 interferograms with ERA5 and IONEX atmospheric corrections. Downloads only the HH data lines covering the area of interest.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/ALOS1_SierraNegra_2007_2011.jpg" />
+
+### ALOS-2
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ptfI7thylL2ILOGpB5mrDH1Cx8Nc2h3a?usp=sharing) **Puyehue-Cordón Caulle Uplift, Chile (2015–2017).** Map LOS uplift velocity and track changes between quiet and uplift phases. The velocity map, time series, and phase-specific rates are compared with Fig. 6 of [Euillades et al. (2017)](https://doi.org/10.1016/j.jvolgeores.2017.06.023) on 500 m cells (r = 0.89 within 12 km of the uplift). Repeatability is checked using two independent halves of the interferometric pairs.
+
+Processes 18 ALOS-2 PALSAR-2 ScanSAR HH acquisitions from February 2015 to February 2017 (descending path 129, frame 4450, subswath F4). The 143 interferograms are corrected with ERA5 and IONEX, unwrapped, corrected for the orbital ramp, and inverted using `fit1d()`. Downloads only the data lines covering the area of interest in one subswath and polarization: 15 GB instead of 1.15 TB of full scenes. The figure compares the resulting velocity map with the paper's Fig. 6a and shows their difference.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/PuyehueCordonCaulle_Uplift_2015_2017.jpg" />
+
+### ENVISAT
+
+[![Shop · pechnikov.dev](https://img.shields.io/badge/Shop-pechnikov.dev-007ec6?style=flat)](https://pechnikov.dev/shop) **Yazd-Ardakan Subsidence, Iran (2003–2010).** Map LOS velocity and estimate vertical subsidence across the Yazd-Ardakan plain using ascending and descending ENVISAT observations. The vertical rate derived from the two tracks is compared with the MintPy results published by Mirzadeh, Jin, Parizi & Chaussard (2021) on 229 blocks of 1 km within 9 km of the subsidence maximum (r = 0.999, RMS difference 1.6 mm/year).
+
+Processes 40 ENVISAT ASAR VV acquisitions: 17 from ascending track 99 and 23 from descending track 20, on 80 m grids. Interferometric pairs span at most one year, with ERA5 atmospheric correction. Downloads only crops covering the area of interest.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/ENVISAT_Yazd_2003_2010.jpg" />
+
+### ERS-1 and ERS-2
+
+[![Shop · pechnikov.dev](https://img.shields.io/badge/Shop-pechnikov.dev-007ec6?style=flat)](https://pechnikov.dev/shop) **Campi Flegrei Caldera Deformation, Italy (1992–2002).** Map LOS subsidence velocity and derive vertical rates from ascending and descending ERS-1/ERS-2 observations, following the INGV time-series processing of Polcari et al. (2022). The vertical rate is compared with the paper's levelling line from Capo Miseno to Naples: RMSE 1.9 mm/year across 21 benchmarks (r = 0.989), compared with the paper's reported 4.4 mm/year for its ERS product.
+
+Processes 41 acquisitions and 318 interferograms from ascending track 129, and 52 acquisitions and 590 interferograms from descending track 36. Downloads only crops covering the area of interest.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/ERS_CampiFlegrei_1992_2002.jpg" />
+
+### NISAR
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1Sl0gUW693FNRuyZlePR-gy3IFaybmMlX?usp=sharing) **Mexico City Subsidence.** Analyse NISAR L-band HH time series using frequencies A and B and split-spectrum analysis to investigate subsidence.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/NisarL_Mexico_City_Subsidence.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1QREa6Edg-yV79jDYHx6IBlegNjP6iDsU?usp=sharing) **NISAR L-band Amplitude and Phase Analysis.** Generate an HH/HV RGB composite, an HH interferogram, and an unwrapped phase map.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/NisarLB.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1v_XQmHI2ox2LHRDLY3kxFK97IKQUKWZI?usp=sharing) **Anak Krakatau Eruption, Indonesia (2026).** Visualise the Krakatau archipelago through the ash plume and clouds of the 4–8 September eruption using an animated NISAR L-band frequency B HH/HV composite (R = HH, G = HV, B = HH/HV).
+
+Uses nine ascending acquisitions from 26 June to 12 October 2026, with multi-temporal speckle filtering. Daily animation frames are interpolated in time using PCHIP. Downloads only a 22 × 22 km crop per acquisition: 0.65 GB for the entire series.
+
+[<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/Krakatau_Eruption_2026.webp" />](https://raw.githubusercontent.com/InSARdev/core/main/assets/Krakatau_Eruption_2026.mp4)
+
+### Sentinel-1
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1iIvllZPzzZQFdLoTw3PI51nYjTS83LxZ?usp=sharing) **Gastein Valley, Austria (2023–2026).** Map persistent and distributed scatterer (PS/DS) LOS velocity around Bad Gastein and export the results to GeoPackage.
+
+Processes 91 Sentinel-1A VV acquisitions from descending path 95, using one IW2 burst geocoded at full resolution on an 8 × 2 m grid. Solves a PS network and attaches DS to it. The figure shows LOS velocities for three reference areas over a satellite basemap.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/Gastein_Valley_PSDS_Velocity.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1vM7nVEFRUs9XvSFsrTmAQdYOG9bnd-AZ?usp=sharing) **Lake Sarez Landslides, Tajikistan (2017).** Estimate landslide LOS velocity directly from the phase of each acquisition, without forming interferogram pairs or unwrapping phase. Results are compared with the velocity map, time series, and velocity ranges of [Nardini et al. (2024)](https://doi.org/10.1007/s10346-024-02214-y).
+
+Processes 19 Sentinel-1A VV acquisitions from May to December 2017 (descending path 5, two IW2 bursts), using `fit1d()` per pixel and `fit1d_network()` on a network of persistent and distributed scatterers. The figure shows both velocity maps in 3D over a satellite basemap draped on the DEM.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/Lake_Sarez_Landslides_2017.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WEutnqPzsYno4qC9EDP_8rohqugZrGji?usp=sharing) **Iran–Iraq Earthquake (2017).** Process Sentinel-1 observations of the earthquake and compare the results with outputs from GMTSAR, SNAP, and GAMMA. Demonstrates burst searches by area, date, and attributes.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/Iran%E2%80%93Iraq_Earthquake_2017.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/17h8OdohGO9XuHUY_jkwSFu2IrD7uUsPU?usp=sharing) **Central Türkiye Earthquakes (2023).** Generate a Sentinel-1 interferogram spanning two consecutive scenes and 56 bursts.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/T%C3%BCrkiye_Earthquakes_2023_intf.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1X6xZIvtNdRYUMAOo5ESFLr3wdl1lQm0j?usp=sharing) **La Cumbre Volcano Eruption, Galápagos, Ecuador (2020).** Map deformation of Fernandina Island caused by the 12–13 January 2020 fissure eruption. Compare the resulting LOS displacement map with the map published by the Instituto Geofísico, Escuela Politécnica Nacional (IG-EPN).
+
+Uses a single descending Sentinel-1 interferogram from 2020-01-10 (S1B) and 2020-01-16 (S1A), covering eight bursts. Unwraps the interferogram, converts it to LOS displacement of tens of centimetres, and displays the result in 3D on the DEM.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/La_Cumbre_Volcano_Eruption_2020.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1mJXzvMokjRPTX9bZxBgEI5YYcTqUGM-q?usp=sharing) **Pico do Fogo Volcano Eruption, Cape Verde (2014).** Map deformation caused by the eruption that began on 23 November 2014, reproducing one of the first Sentinel-1 TOPS interferograms of a volcanic eruption. Compare the result with the interferogram published by [González et al. (2015)](https://doi.org/10.1002/2015GL066003).
+
+Uses a descending pair from 2014-11-08 and 2014-12-02, with two bursts per acquisition. Unwraps the interferogram, converts it to LOS displacement, and displays the result in 3D on the DEM.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/Pico_do_Fogo_Volcano_Eruption_2014.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1jDdGWlNUI4upclLKDsezcVjLjIuD-rkK?usp=sharing) **Imperial Valley Subsidence, California, USA (2015).** Generate an SBAS velocity map from a Sentinel-1 time-series stack and explore the [interactive result](https://pygmtsar.dev/ui/Imperial_Valley_2015_ipyleaflet.html). Uses the same bursts as the GMTSAR ['Sentinel-1 TOPS Time Series' example](http://topex.ucsd.edu/gmtsar/tar/S1A_Stack_CPGF_T173.tar.gz).
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/Imperial_Valley_Subsidence.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ip5PEHo4ZWCQWkHRFHGzpLcEHzk_Wala?usp=sharing) **Golden Valley Subsidence, California, USA (2021).** Map subsidence exceeding 5 cm/year near Antelope Valley Freeway in Santa Clarita using Sentinel-1 SBAS analysis. Reproduces results from the EarthDaily [Sentinel-1 Technical Series](https://earthdaily.com/blog/sentinel-1-targeted-analysis).
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/Golden_Valley_Subsidence.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1Jh3VQ7JqL7dTP0130fjxImL3dVj5Uw42?usp=sharing) **Erzincan Elevation, Türkiye (2019).** Generate a DEM from a single Sentinel-1 interferometric pair, reproducing the ESA tutorial [DEM generation with Sentinel-1 IW](https://step.esa.int/docs/tutorials/S1TBX%20DEM%20generation%20with%20Sentinel-1%20IW%20Tutorial.pdf).
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/T%C3%BCrkiye_Elevation_2019_ele.jpg" />
+
+## InSAR.dev Premium
+
+InSAR.dev Premium modules extend the core platform with the precise ECEF preprocessor, PolSAR phase optimization, advanced per-date atmospheric trends, radiometric calibration, and more. The example notebooks are available for everyone to view on Google Colab; running them requires an active InSAR.dev Premium subscription. See [pechnikov.dev](https://pechnikov.dev).
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1JMY9ocwgyajLVTXfd_5YsfEk-OEgrShf?usp=sharing) **Gastein Valley, Austria (2023–2026).** Map PS/DS LOS velocity using dual-polarization Sentinel-1 observations with Premium PolSAR phase optimization. The result includes 7,950 PS and 178,418 DS, including power-line pylons hidden in vegetation, from 91 acquisition dates.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/InSARdevPremium_GasteinValley.jpg" />
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/12TNEvOq4SpVR1fsCtLsfpx26wGWx4fOf?usp=sharing) **Surat Basin, Queensland: Corner Reflectors of FRM4SAR TN-200 (2016).** Reproduce FRM4SAR TN-200 Issue 1.4, Appendix 2 using the precise ECEF preprocessor and 40 trihedral corner reflectors surveyed by Geoscience Australia.
+
+Geocodes a Sentinel-1A IW SLC scene with and without ERA5 tropospheric and CODE ionospheric corrections, then measures the residual between each reflector peak and its expected position. Compares CR11 with TN-200 Table 17.
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/InSARdevPremium_TN200CR.jpg" />
+
+## Geolocation Accuracy: Corner Reflectors
+
+The plot shows, per mission, site and track, the median offset of the corner-reflector peak from its GNSS-surveyed position in range (samples) and azimuth (lines), and the RMSE of the horizontal ground distance in metres. `insardev_ecef` removes the troposphere (ERA5) and the ionosphere (IONEX) in the transform; `insardev_pygmtsar` leaves the atmosphere to the analysis. NISAR values are from provisional pre-release products. The table with the dates and the published values: [CR.md](https://github.com/InSARdev/core/blob/main/CR.md).
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/CR.jpg" />
+
+## Projects and Publications Using InSAR.dev and PyGMTSAR
+
+Publications, conference contributions, theses, and research reports citing or using InSAR.dev and its predecessor PyGMTSAR (Sentinel-1 only), often cited as “InSAR.dev (formerly PyGMTSAR)”. The list includes only publications with directly accessible full text; most publications are therefore not listed. [Explore the bibliography](https://github.com/AlexeyPechnikov/pygmtsar/tree/pygmtsar2/pubs)
+
+<img src="https://raw.githubusercontent.com/InSARdev/core/main/assets/PyGMTSAR-InSARdev-publications.png" width="50%"/>
+
+
+## Features
+
+- **Large-scale processing** — decade-long stacks and seamless mosaics over millions of square kilometres
+- **Independent frame processing** — frames, bursts, and subswaths processed on a common geocoded grid without frame stitching
+- **Precise coregistration** — geometric alignment refined by cross-correlation, with differential topographic phase correction
+- **SBAS and PSI time series** — displacement and velocity estimation, least-squares fitting, and STL decomposition
+- **Direct phase analysis** — persistent-scatterer analysis and phase linking using complex phasors without forming interferograms
+- **Fast parallel processing** — multi-core interferogram generation, filtering, detrending, and phase unwrapping
+- **Dual-polarization analysis** — separate or combined VV/VH and HH/HV processing, with PolSAR amplitude and phase optimization in Premium
+- **Displacement decomposition** — ascending and descending observations on a common grid for vertical and east–west motion analysis
+- **Per-pixel geometry** — elevation-aware incidence angles, with precise ECEF geometry in Premium
+- **Integrated data access** — satellite imagery cropped to the area of interest, plus DEMs, precise orbits, land masks, and basemaps
+- **Atmospheric corrections** — ERA5 and VMF3 tropospheric models and IONEX ionospheric models for geolocation and phase corrections
+- **Portable storage and execution** — reusable Zarr v3 stacks on local or cloud storage; processing on macOS, Linux, Windows, Google Colab, servers, and Raspberry Pi
+
+## Components
 
 | Package | Description | License |
-|---------|-------------|---------|
-| [insardev](https://github.com/AlexeyPechnikov/insardev/tree/main/insardev) | Core interferometric processing and analysis | InSARdev-SAL-1.0 |
-| [insardev_pygmtsar](https://github.com/AlexeyPechnikov/insardev/tree/main/insardev_pygmtsar) | Sentinel-1 and NISAR SLC preprocessing | BSD 3-Clause |
-| [insardev_toolkit](https://github.com/AlexeyPechnikov/insardev/tree/main/insardev_toolkit) | Utility functions and helper tools | BSD 3-Clause |
+| --- | --- | --- |
+| [insardev](https://github.com/InSARdev/core/tree/main/insardev) | SAR amplitude analysis; interferograms and coherence; phase unwrapping and phase linking; SBAS and PSI time series; LOS, vertical, and east–west displacement and velocity; InSAR DEM generation; ERA5 and IONEX phase corrections | InSARdev-SAL-1.0 |
+| [insardev_pygmtsar](https://github.com/InSARdev/core/tree/main/insardev_pygmtsar) | SLC preprocessing for ALOS-1, ALOS-2, ENVISAT, ERS-1, ERS-2, NISAR, and Sentinel-1 | BSD 3-Clause |
+| [insardev_toolkit](https://github.com/InSARdev/core/tree/main/insardev_toolkit) | Scene catalog searches and SLC and RAW downloads for ALOS-1, ALOS-2, ENVISAT, ERS-1, ERS-2, NISAR, and Sentinel-1; precise orbits; Copernicus, SRTM, and ALOS DEMs; ERA5, VMF3, and IONEX atmospheric models; basemap tiles | BSD 3-Clause |
 
-The BSD-licensed packages are free for any use, like PyGMTSAR. The insardev core package is free for personal and educational use; funded academic, institutional or professional use requires a [subscription](https://pechnikov.dev).
+For funded academic, institutional, or professional use of **insardev**, see [subscription details](https://github.com/InSARdev/core/blob/main/insardev/SUBSCRIBE). The BSD-licensed **insardev_pygmtsar** and **insardev_toolkit** do not require a subscription.
 
-## InSAR.dev NISAR and Sentinel-1 Live Examples on Google Colab
+## API Services
 
-All examples run on free Google Colab instances (2 slow vCPUs, 12 GB of RAM), although free sessions can disconnect before long runs complete. A Google Colab subscription provides larger runtimes, where complete InSAR and PolSAR analyses often take just a few minutes. To save time, preprocess the data at a lower resolution, or use NISAR frequency B, and reuse the saved Zarr stacks; rerun the same pipeline at full resolution when needed.
+The optional Cache APIs at insar.dev enable fast, credential-free downloads from NASA ASF, ESA Copernicus, and ESA ENVISAT/ERS datasets, with cloud defragmentation. You can instead download directly from the providers using your own credentials.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1Sl0gUW693FNRuyZlePR-gy3IFaybmMlX?usp=sharing) **Mexico City Subsidence, Mexico.** NISAR L-band frequency A/B split-spectrum HH time series analysis.
+The Cache APIs are free for non-commercial use; funded academic, institutional, or professional use requires a license. See [insardev/LICENSE](https://github.com/InSARdev/core/blob/main/insardev/LICENSE) for terms.
 
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/NisarL_Mexico_City_Subsidence.jpg" width="80%" />
+Other InSAR.dev cloud services, including DEM and orbit downloads and scene catalogs, are free of charge.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1QREa6Edg-yV79jDYHx6IBlegNjP6iDsU?usp=sharing) **NISAR L-band HH/HV.** RGB composite, HH interferogram, and unwrapped phase.
+## Contact
 
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/NisarLB.jpg" width="80%" />
+- Author: Aleksei (Alexey) Pechnikov
+- Website: [pechnikov.dev](https://pechnikov.dev)
+- Email: [alexey@pechnikov.dev](mailto:alexey@pechnikov.dev)
+- ORCID: https://orcid.org/0000-0001-9626-8615
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1v_XQmHI2ox2LHRDLY3kxFK97IKQUKWZI?usp=sharing) **Anak Krakatau Eruption, Indonesia (2026).** Animated NISAR L-band HH/HV composite of the Krakatau archipelago, seen through the ash plume and clouds of the 4–8 September eruption: nine acquisitions from June to October 2026, with only a 22 × 22 km crop of each frame downloaded (0.65 GB for the whole series).
+## Bug Reports
 
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/Krakatau_Eruption_2026.webp" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1iIvllZPzzZQFdLoTw3PI51nYjTS83LxZ?usp=sharing) **Gastein Valley, Austria (2023–2026).** Persistent and distributed scatterer (PS/DS) line-of-sight velocity around Bad Gastein from 91 Sentinel-1 dates, geocoded at full resolution on an 8 × 2 m grid and exported to GeoPackage.
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/Gastein_Valley_PSDS_Velocity.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1vM7nVEFRUs9XvSFsrTmAQdYOG9bnd-AZ?usp=sharing) **Lake Sarez Landslides, Tajikistan (2017).** Line-of-sight velocity of the landslides in the Pamir Mountains from 19 Sentinel-1 dates, computed directly from the phase of every date without interferogram pairs or phase unwrapping, and compared with [Nardini et al. (2024)](https://doi.org/10.1007/s10346-024-02214-y).
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/Lake_Sarez_Landslides_2017.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WEutnqPzsYno4qC9EDP_8rohqugZrGji?usp=sharing) **Iran–Iraq Earthquake (2017).** Results compared with GMTSAR, SNAP and GAMMA outputs. Also illustrates burst search by area, date and attributes.
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/Iran%E2%80%93Iraq_Earthquake_2017.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/17h8OdohGO9XuHUY_jkwSFu2IrD7uUsPU?usp=sharing) **Central Türkiye Earthquakes (2023).** Interferogram covering two consecutive Sentinel-1 scenes (56 bursts).
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/T%C3%BCrkiye_Earthquakes_2023_intf.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1X6xZIvtNdRYUMAOo5ESFLr3wdl1lQm0j?usp=sharing) **La Cumbre Volcano Eruption, Galápagos, Ecuador (2020).** Deformation of Fernandina Island caused by the January 2020 fissure eruption, mapped by a single unwrapped Sentinel-1 interferogram and compared with the map published by the Instituto Geofísico, Escuela Politécnica Nacional (IG-EPN).
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/La_Cumbre_Volcano_Eruption_2020.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1mJXzvMokjRPTX9bZxBgEI5YYcTqUGM-q?usp=sharing) **Pico do Fogo Volcano Eruption, Cape Verde (2014).** Deformation of Fogo Island from one of the first Sentinel-1 TOPS interferograms of a volcanic eruption, compared with [González et al. (2015)](https://doi.org/10.1002/2015GL066003).
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/Pico_do_Fogo_Volcano_Eruption_2014.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1jDdGWlNUI4upclLKDsezcVjLjIuD-rkK?usp=sharing) **Imperial Valley Subsidence, CA USA (2015).** SBAS velocity map from a Sentinel-1 time series stack, using the same bursts as the GMTSAR ['Sentinel-1 TOPS Time Series' example](http://topex.ucsd.edu/gmtsar/tar/S1A_Stack_CPGF_T173.tar.gz). Interactive result: [Imperial_Valley_2015.html](https://insar.dev/ui/Imperial_Valley_2015_ipyleaflet.html).
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/Imperial_Valley_Subsidence.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ip5PEHo4ZWCQWkHRFHGzpLcEHzk_Wala?usp=sharing) **Golden Valley Subsidence, CA USA (2021).** SBAS velocity map detecting subsidence exceeding 5 cm/year near the Antelope Valley Freeway in Santa Clarita, CA, reproducing the EarthDaily [Sentinel-1 Technical Series](https://earthdaily.com/blog/sentinel-1-targeted-analysis).
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/Golden_Valley_Subsidence.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1Jh3VQ7JqL7dTP0130fjxImL3dVj5Uw42?usp=sharing) **Erzincan Elevation, Türkiye (2019).** DEM generation from a single Sentinel-1 interferometric pair, reproducing the 29-page ESA tutorial [DEM generation with Sentinel-1 IW](https://step.esa.int/docs/tutorials/S1TBX%20DEM%20generation%20with%20Sentinel-1%20IW%20Tutorial.pdf).
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/T%C3%BCrkiye_Elevation_2019_ele.jpg" width="80%" />
-
-## InSAR.dev Premium Examples
-
-InSAR.dev Premium modules add the precise ECEF preprocessor, PolSAR phase optimization, advanced per-date atmospheric trends, radiometric calibration, and more. The notebooks open for everyone on Google Colab; rerunning them requires an active Premium subscription, see [pechnikov.dev](https://pechnikov.dev).
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1JMY9ocwgyajLVTXfd_5YsfEk-OEgrShf?usp=sharing) **Gastein Valley, Austria (2023–2026).** PS/DS line-of-sight velocity from 91 dual-polarization Sentinel-1 dates with PolSAR phase optimization: 7,950 PS and 178,418 DS, down to power line pylons hidden in vegetation.
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/InSARdevPremium_GasteinValley.jpg" width="80%" />
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/12TNEvOq4SpVR1fsCtLsfpx26wGWx4fOf?usp=sharing) **Surat Basin, Queensland: Corner Reflectors of FRM4SAR TN-200 (2016).** Reproduces FRM4SAR TN-200 with the precise ECEF preprocessor: 40 corner reflectors of the Geoscience Australia survey geocoded with and without ERA5 troposphere and CODE ionosphere corrections, and the residual between each reflector peak and its expected position.
-
-<img src="https://raw.githubusercontent.com/AlexeyPechnikov/insardev/main/assets/InSARdevPremium_TN200CR.jpg" width="80%" />
-
-## About PyGMTSAR
-
-<img src="assets/logo.jpg" width="15%" />
-
-PyGMTSAR (Python InSAR) provides reproducible Sentinel-1 interferometry, from single interferograms to multi-year SBAS, PSI and PSI-SBAS analysis. It automatically retrieves Sentinel-1 SLC scenes and bursts, DEMs and orbits, computes interferograms and correlation, performs time series analysis, and provides 3D visualization. PyGMTSAR is BSD-licensed and free for any use. For local processing, install it from [PyPI](https://pypi.python.org/pypi/pygmtsar) or use the [Docker images](https://hub.docker.com/r/pechnikov/pygmtsar).
-
-<details>
-<summary><b>Legacy PyGMTSAR notebooks on Google Colab</b> (performance on Google Colab is now degraded; see the InSAR.dev examples above)</summary>
-
-- [Central Türkiye Earthquakes (2023)](https://colab.research.google.com/drive/1TARVTB7z8goZyEVDRWyTAKJpyuqZxzW2?usp=sharing)
-- [Pico do Fogo Volcano Eruption, Cape Verde (2014)](https://colab.research.google.com/drive/1dDFG8BoF4WfB6tOF5sAi5mjdBKRbhxHo?usp=sharing)
-- [La Cumbre Volcano Eruption, Ecuador (2020)](https://colab.research.google.com/drive/1d9RcqBmWIKQDEwJYo8Dh6M4tMjJtvseC?usp=sharing)
-- [Iran–Iraq Earthquake (2017)](https://colab.research.google.com/drive/1shNGvUlUiXeyV7IcTmDbWaEM6XrB0014?usp=sharing)
-- [Imperial Valley Subsidence, CA USA (2015)](https://colab.research.google.com/drive/1h4XxJZwFfm7EC8NUzl34cCkOVUG2uJr4?usp=sharing)
-- [Kalkarindji Flooding, NT Australia (2024)](https://colab.research.google.com/drive/1aqAr9KWKzGx9XpVie1M000C3vUxzNDxu?usp=sharing)
-- [Golden Valley Subsidence, CA USA (2021)](https://colab.research.google.com/drive/1ipiQGbvUF8duzjZER8v-_R48DSpSmgvQ?usp=sharing)
-- [Lake Sarez Landslides, Tajikistan (2017)](https://colab.research.google.com/drive/1O3aZtZsTrQIldvCqlVRel13wJRLhmTJt?usp=sharing)
-- [Erzincan Elevation, Türkiye (2019)](https://colab.research.google.com/drive/19PLuebOZ4gaYX5ym1H7SwUbJKfl23qPr?usp=sharing)
-- [Mexico City Subsidence, Mexico (2016)](https://colab.research.google.com/drive/1yuuA1ES2ly4QG3hyPg8YYT0nnpGDiQDw?usp=sharing)
-
-</details>
-
-## Projects and Publications Using PyGMTSAR
-
-See the [Projects and Publications](/pubs/README.md) page for real-world projects and academic research using PyGMTSAR. The list is not exhaustive; contact me if you would like your project or publication included.
-
-## Resources
-
-**Projects, e-books and notebooks on Patreon**
-Documentation, use cases and additional notebooks for PyGMTSAR and InSAR.dev are available on [Patreon](https://www.patreon.com/pechnikov) and in the [Patreon shop](https://www.patreon.com/c/pechnikov/shop). Preview versions of the e-books are in this repository:
-
-- [PyGMTSAR Introduction Preview](https://github.com/AlexeyPechnikov/pygmtsar/blob/pygmtsar2/book/PyGMTSAR_preview.pdf)
-- [PyGMTSAR Gaussian Filtering Preview](https://github.com/AlexeyPechnikov/pygmtsar/blob/pygmtsar2/book/Gaussian_preview.pdf)
-
-**Video lessons**
-PyGMTSAR video lessons and educational notebooks are on [Patreon](https://www.patreon.com/collection/12458) and [YouTube](https://www.youtube.com/channel/UCSEeXKAn9f_bDiTjT6l87Lg).
-
-**PyGMTSAR on DockerHub**
-Run PyGMTSAR on macOS, Linux or Windows via [Docker images](https://hub.docker.com/r/pechnikov/pygmtsar).
-
-**PyGMTSAR on PyPI**
-Install the library from [PyPI](https://pypi.python.org/pypi/pygmtsar).
-
-**PyGMTSAR previous versions**
-The 2023 releases remain available on GitHub, PyPI, DockerHub and Google Colab, in the [PyGMTSAR 2023 repository branch](https://github.com/AlexeyPechnikov/pygmtsar/tree/pygmtsar).
-
-**Updates**
-Project news and announcements on [LinkedIn](https://www.linkedin.com/in/alexey-pechnikov/).
-
-© Alexey Pechnikov, 2026
+- Bug reports and suggestions: [GitHub Issues](https://github.com/InSARdev/core/issues)
